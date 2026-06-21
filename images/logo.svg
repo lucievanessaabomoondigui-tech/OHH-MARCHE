@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60">
+  <defs>
+    <style>
+      .lm { font-family: Georgia, serif; fill: #3E2F1C; }
+      .ls { font-family: Arial, sans-serif; fill: #8B5E3C; letter-spacing: 2px; }
+    </style>
+  </defs>
+  <path d="M 72 14 L 100 5 L 128 14 Z" fill="#8B5E3C"/>
+  <path d="M 72 14 Q 79 19 86 14 Q 93 19 100 14 Q 107 19 114 14 Q 121 19 128 14" fill="none" stroke="#8B5E3C" stroke-width="1.5"/>
+  <rect x="78" y="14" width="44" height="18" rx="1" fill="#C49A6C" opacity="0.25"/>
+  <rect x="91" y="22" width="10" height="10" rx="1" fill="#8B5E3C" opacity="0.45"/>
+  <rect x="80" y="17" width="8" height="8" rx="1" fill="#F2EAD8" opacity="0.8"/>
+  <rect x="112" y="17" width="8" height="8" rx="1" fill="#F2EAD8" opacity="0.8"/>
+  <rect x="72" y="32" width="56" height="2" rx="1" fill="#8B5E3C" opacity="0.2"/>
+  <text x="100" y="48" class="lm" font-size="15" font-weight="700" text-anchor="middle">OOH MARCHÉ</text>
+  <text x="100" y="57" class="ls" font-size="5.5" font-weight="400" text-anchor="middle">VOTRE MARCHÉ À PORTER D'UN CLIC</text>
+</svg>

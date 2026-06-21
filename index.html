@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont/tabler-icons.min.css">
+    <style>
+        @font-face { font-family: 'tabler-icons'; src: url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/fonts/tabler-icons.min.woff2') format('woff2'); }
+    </style>
+    <title>OOH MARCHÉ - Votre marché à porter d'un clic</title>
+</head>
+<body class="bg-slate">
+
+    <!-- Header/Navigation -->
+    <header class="header" id="mainHeader">
+        <div class="container">
+            <div class="logo">
+                <a href="#hero" style="display:flex;align-items:center;"><img src="/images/logo.svg" alt="OOH MARCHÉ" style="height:48px;width:auto;"></a>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#hero" class="nav-link active">Accueil</a></li>
+                    <li><a href="#categories" class="nav-link">Catégories</a></li>
+                    <li><a href="#featured" class="nav-link">Sélection</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="search-cart">
+                <div class="theme-pill" id="themePill" style="order: -1; flex-shrink: 0;">
+                    <button class="theme-pill-btn active" id="lightModeBtn" title="Mode clair"><i class="ti ti-sun"></i></button>
+                    <button class="theme-pill-btn" id="darkModeBtn" title="Mode sombre"><i class="ti ti-moon-stars"></i></button>
+                </div>
+                <button class="header-icon-btn" id="searchBtn" title="Rechercher">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+            <button class="header-icon-btn" id="profileBtn" title="Compte">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </button>
+                <button class="cart-toggle-btn" id="cartBtn">
+                    <i class="ti ti-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+        <div class="search-bar-wrap" id="searchBar">
+            <input type="text" id="searchInput" placeholder="Rechercher un produit, une catégorie…">
+            <button class="header-icon-btn" id="closeSearchBtn"><i class="ti ti-x"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section id="hero" class="hero">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1612196808827-9ff25cb6137a?auto=format&w=1920&q=80&fit=crop" alt="Background marché">
+            </div>
+            <div class="hero-content">
+                <h2>Bienvenue sur OOH MARCHÉ</h2>
+                <p>Votre marché à porter d'un clic — des produits d'exception, sélectionnés avec soin.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" id="exploreBtn">Découvrez nos catégories</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catégories -->
+        <section id="categories" class="categories">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>Nos Catégories</h2>
+                        <p>Parcourez nos univers thématiques conçus pour sublimer votre quotidien.</p>
+                    </div>
+                    <a href="#" class="view-all-link">Tout voir</a>
+                </div>
+                <div class="categories-grid" id="categoriesGrid"></div>
+            </div>
+        </section>
+
+        <!-- Sélection du Moment -->
+        <section id="featured" class="featured">
+            <div class="container">
+                <div class="featured-header">
+                    <h2>Selection du Moment</h2>
+                    <span class="tagline">L'excellence au bout des doigts</span>
+                    <div class="header-divider"></div>
+                </div>
+                <div class="products-grid" id="featuredGrid"></div>
+            </div>
+        </section>
+
+<!-- Vue Boutiques par Catégorie -->
+        <section id="shopsView" class="shops-view hidden">
+            <div class="container">
+                <button id="backToCategories" class="btn-secondary" style="margin:20px 0;">← Retour</button>
+                <h2 id="categoryTitle" style="font-family:var(--font-serif); margin-bottom:20px;"></h2>
+                <div id="shopsGrid" class="shops-grid"></div>
+            </div>
+        </section>
+        
+<!-- Détail Boutique -->
+        <section id="shopDetailView" class="shop-detail-view hidden">
+            <div class="container">
+                <button id="backToShops" class="btn-secondary" style="margin:20px 0;">← Retour</button>
+                <div id="shopVendorInfo" style="background:var(--card-bg); border:1px solid var(--border-soft); border-radius:8px; padding:20px; margin-bottom:20px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px;">Informations du commerçant</h4>
+                    <p id="vendorContact" style="font-size:13px; margin:4px 0; color:var(--text-secondary);"></p>
+                    <p id="vendorPhone" style="font-size:13px; margin:4px 0; color:var(--text-secondary);"></p>
+                    <p id="vendorHours" style="font-size:13px; margin:4px 0; color:var(--text-secondary);"></p>
+                </div>
+                <h2 id="shopTitle" style="font-family:var(--font-serif); margin-bottom:8px;"></h2>
+                <p id="shopDescription" style="color:var(--text-secondary); margin-bottom:20px;"></p>
+                <div id="shopProductsGrid" class="products-grid" style="margin-top:20px;"></div>
+                <div id="gerantPanel" style="margin-top:24px; display:none;">
+                    <input type="text" id="gerantProductImage" placeholder="Emoji/Image" style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary);">
+                    <input type="text" id="gerantProductBrand" placeholder="Marque" style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary);">
+                    <input type="number" id="gerantProductPrix" placeholder="Prix (FCFA)" style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary);">
+                    <button onclick="addGerantProduct()" class="btn-primary" style="width:100%;">Ajouter produit</button>
+                </div>
+                <button id="shopCartBtn" class="cart-toggle-btn" style="position:fixed; bottom:20px; right:20px; z-index:998;">
+                    <i class="ti ti-shopping-bag"></i>
+                    <span class="cart-count" id="shopCartCount">0</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Panier Boutique -->
+        <div id="shopCartOverlay" class="cart-overlay"></div>
+        <div id="shopCartDrawer" class="shop-cart">
+            <div class="cart-header">
+                <h3><i class="ti ti-shopping-bag"></i> Panier Boutique <span class="cart-badge" id="shopCartDrawerCount">0 ARTICLES</span></h3>
+                <button class="close-cart-btn" id="closeShopCartBtn"><i class="ti ti-x"></i></button>
+            </div>
+            <div class="shop-cart-tabs">
+                <button class="shop-cart-tab active" id="tabPanier" onclick="switchCartTab('panier')">Panier</button>
+                <button class="shop-cart-tab" id="tabHistorique" onclick="switchCartTab('historique')">Historique</button>
+            </div>
+            <div class="cart-body">
+                <div class="cart-items" id="shopCartItemsList"></div>
+                <div id="shopExpeditionOptions" style="padding:16px;"></div>
+                <div id="viewPanier">
+                    <div id="shopPaymentSection" style="padding:16px; display:none;">
+                        <p class="payment-label">Moyen de paiement</p>
+                        <div class="payment-methods-grid">
+                            <button class="mpay-btn" data-method="mtn"><span class="pm-icon">📱</span><span>MTN MoMo</span></button>
+                            <button class="mpay-btn" data-method="orange"><span class="pm-icon">🟠</span><span>Orange Money</span></button>
+                            <button class="mpay-btn" data-method="visa"><span class="pm-icon">💳</span><span>Bancaire</span></button>
+                        </div>
+                        <div id="shopPaymentForm" style="display:none;">
+                            <div id="shopMobileFields">
+                                <input type="tel" id="shopPaymentPhone" placeholder="Numéro de téléphone" class="payment-input">
+                                <input type="password" id="shopPaymentPin" placeholder="Code PIN" class="payment-input">
+                            </div>
+                            <div id="shopCardFields" style="display:none;">
+                                <input type="text" id="shopPaymentCardNumber" placeholder="Numéro de compte" class="payment-input">
+                                <input type="password" id="shopPaymentCardPassword" placeholder="Mot de passe bancaire" class="payment-input">
+                            </div>
+                            <div id="shopExpeditionSummary" style="font-size:12px; margin:6px 0;"></div>
+                            <button id="validateShopPaymentBtn" class="btn-validate-payment"><i class="ti ti-lock"></i> Valider</button>
+                        </div>
+                        <button class="btn-cart-back" id="shopCartBackBtn">Fermer</button>
+                    </div>
+                </div>
+                <div id="viewHistorique" style="display:none;">
+                    <div id="shopHistoriqueList" style="padding:20px; text-align:center; opacity:0.5;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Page Admin complète -->
+    <section id="adminView" class="page-section" style="display:none;">
+        <div class="container">
+            <h2 style="font-family:var(--font-serif); text-align:center; margin:40px 0 30px;">⚙️ Panneau d'Administration</h2>
+            <div style="max-width:800px; margin:0 auto;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:16px; margin-bottom:30px;">
+                    <div style="background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; text-align:center;">
+                        <div style="font-size:32px; margin-bottom:8px;">🏪</div>
+                        <h4 style="font-size:13px; margin-bottom:4px;">Boutiques</h4>
+                        <p id="statsShops" style="font-size:24px; font-weight:700; color:var(--accent-slate);">84</p>
+                    </div>
+                    <div style="background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; text-align:center;">
+                        <div style="font-size:32px; margin-bottom:8px;">👥</div>
+                        <h4 style="font-size:13px; margin-bottom:4px;">Clients</h4>
+                        <p id="statsClients" style="font-size:24px; font-weight:700; color:var(--accent-slate);">1.2k</p>
+                    </div>
+                    <div style="background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; text-align:center;">
+                        <div style="font-size:32px; margin-bottom:8px;">🛒</div>
+                        <h4 style="font-size:13px; margin-bottom:4px;">Commandes</h4>
+                        <p id="statsOrders" style="font-size:24px; font-weight:700; color:var(--accent-slate);">342</p>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:8px; margin-bottom:20px;">
+                    <button class="admin-tab-btn active" id="tabGerants" onclick="switchAdminTab('gerants')">🏪 Gérants</button>
+                    <button class="admin-tab-btn" id="tabClients" onclick="switchAdminTab('clients')">👥 Clients</button>
+                </div>
+
+                <div id="adminGerantsSection">
+                    <div style="background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:20px;">
+                        <h3 style="font-family:var(--font-serif); margin-bottom:16px; font-size:18px;">🕐 Demandes en attente</h3>
+                        <div id="listeGerantsEnAttenteAdmin" style="max-height:260px; overflow-y:auto; font-size:13px;">Chargement...</div>
+                    </div>
+                    <div style="background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:20px;">
+                        <h3 style="font-family:var(--font-serif); margin-bottom:16px; font-size:18px;">Gestion des Gérants</h3>
+                        <div id="listeGerantsAdmin" style="max-height:200px; overflow-y:auto; margin-bottom:16px; font-size:13px;">Chargement...</div>
+                        <div style="border-top:1px solid var(--border-soft); padding-top:16px;">
+                            <h4 style="font-size:14px; margin-bottom:10px;">➕ Ajouter un gérant directement</h4>
+                            <form id="adminAddGerantForm">
+                                <input type="text" id="adminGerantNom" placeholder="Nom complet" required style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary); font-size:13px;">
+                                <input type="email" id="adminGerantEmail" placeholder="Email" required style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary); font-size:13px;">
+                                <input type="password" id="adminGerantPassword" placeholder="Mot de passe" required style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary); font-size:13px;">
+                                <select id="adminGerantCategorie" required style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary); font-size:13px;">
+                                    <option value="">-- Catégorie --</option>
+                                    <option value="patisseries">Pâtisseries</option>
+                                    <option value="parfumssenteurs">Parfums & Senteurs</option>
+                                    <option value="bijoux">Bijoux</option>
+                                </select>
+                                <select id="adminGerantShopKey" required style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary); font-size:13px;">
+                                    <option value="">-- Choisir d'abord une catégorie --</option>
+                                </select>
+                                <button type="submit" class="btn-primary" style="width:100%; padding:10px; font-size:13px;">Ajouter gérant</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="adminClientsSection" style="display:none;">
+                    <div style="background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:20px;">
+                        <h3 style="font-family:var(--font-serif); margin-bottom:16px; font-size:18px;">Gestion des Clients</h3>
+                        <div id="listeClientsAdmin" style="max-height:300px; overflow-y:auto; font-size:13px;">Chargement...</div>
+                    </div>
+                </div>
+
+                <button onclick="deconnexion()" class="btn-secondary" style="width:100%;">Déconnexion</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Client -->
+    <section id="clientView" class="page-section" style="display:none;">
+        <div class="container">
+            <div style="max-width:700px; margin:40px auto;">
+                <div style="text-align:center; margin-bottom:24px;">
+                    <div style="width:64px; height:64px; border-radius:50%; background:var(--accent-slate-soft); display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;">
+                        <i class="ti ti-user" style="font-size:28px; color:var(--accent-slate);"></i>
+                    </div>
+                    <h2 id="clientViewTitle" style="font-family:var(--font-serif); font-size:24px; margin-bottom:4px;">Mon Espace Client</h2>
+                    <p id="clientWelcome" style="color:var(--text-secondary); font-size:14px;"></p>
+                </div>
+                <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; justify-content:center;">
+                    <button class="client-tab-btn active" data-tab="profil" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--accent-slate); color:white; cursor:pointer; font-size:13px;">👤 Profil</button>
+                    <button class="client-tab-btn" data-tab="commandes" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">🛒 Commandes</button>
+                    <button class="client-tab-btn" data-tab="achats" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">🛍️ Achats</button>
+                    <button class="client-tab-btn" data-tab="favoris" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">⭐ Favoris</button>
+                    <button class="client-tab-btn" data-tab="notifications" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">🔔 Notifications</button>
+                    <button class="client-tab-btn" data-tab="parametres" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">⚙️ Paramètres</button>
+                </div>
+                <div id="clientProfilSection" style="background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">👤 Mon Profil</h4>
+                    <div id="clientProfilContent" style="font-size:14px; color:var(--text-secondary);">Chargement...</div>
+                </div>
+                <div id="clientCommandesSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">🛒 Mes Commandes</h4>
+                    <div id="clientCommandesList" style="font-size:14px; color:var(--text-secondary); max-height:200px; overflow-y:auto;">Aucune commande pour le moment.</div>
+                </div>
+                <div id="clientAchatsSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">🛍️ Mes Achats</h4>
+                    <div id="clientPurchasedItems" style="font-size:14px; color:var(--text-secondary); max-height:200px; overflow-y:auto;">Aucun achat pour le moment.</div>
+                </div>
+                <div id="clientFavorisSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">⭐ Mes Favoris</h4>
+                    <div id="clientFavorisList" style="font-size:14px; color:var(--text-secondary); max-height:200px; overflow-y:auto;">Aucun favori enregistré.</div>
+                </div>
+                <div id="clientNotificationsSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">🔔 Notifications</h4>
+                    <div id="clientNotificationsBox" style="font-size:14px; max-height:120px; overflow-y:auto; color:var(--text-secondary);">Aucune notification.</div>
+                </div>
+                <div id="clientParametresSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">⚙️ Paramètres</h4>
+                    <button onclick="showChangementMDP()" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary); cursor:pointer;">Changer le mot de passe</button>
+                    <button onclick="backToHome()" class="btn-secondary" style="width:100%; margin-bottom:10px;">Retour à l'accueil</button>
+                    <button onclick="deconnexion()" class="btn-secondary" style="width:100%;">Déconnexion</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Gérant -->
+    <section id="gerantView" class="page-section" style="display:none;">
+        <div class="container">
+            <div style="max-width:700px; margin:40px auto;">
+                <div style="text-align:center; margin-bottom:24px;">
+                    <div style="width:64px; height:64px; border-radius:50%; background:var(--accent-slate-soft); display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;">
+                        <i class="ti ti-store" style="font-size:28px; color:var(--accent-slate);"></i>
+                    </div>
+                    <h2 id="gerantViewTitle" style="font-family:var(--font-serif); font-size:24px; margin-bottom:4px;">Mon Espace Gérant</h2>
+                </div>
+                <div style="display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; justify-content:center;">
+                    <button class="gerant-tab-btn active" data-tab="dashboard" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--accent-slate); color:white; cursor:pointer; font-size:13px;">📊 Tableau de bord</button>
+                    <button class="gerant-tab-btn" data-tab="boutique" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">🏪 Boutique</button>
+                    <button class="gerant-tab-btn" data-tab="produits" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">📦 Produits</button>
+                    <button class="gerant-tab-btn" data-tab="commandes" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">🛒 Commandes</button>
+                    <button class="gerant-tab-btn" data-tab="stats" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">📈 Stats</button>
+                    <button class="gerant-tab-btn" data-tab="messages" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">✉️ Messages</button>
+                    <button class="gerant-tab-btn" data-tab="parametres" style="padding:8px 16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">⚙️ Paramètres</button>
+                </div>
+                <div id="gerantDashboardSection" style="background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">📊 Tableau de bord</h4>
+                    <div id="gerantDashboardContent" style="font-size:14px; color:var(--text-secondary);">Chargement...</div>
+                </div>
+                <div id="gerantBoutiqueSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">🏪 Informations boutique</h4>
+                    <div id="gerantBoutiqueContent" style="font-size:14px; color:var(--text-secondary);">Chargement...</div>
+                </div>
+                <div id="gerantProduitsSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">📦 Gestion des produits</h4>
+                    <input type="text" id="gerantProductImage" placeholder="Emoji/Image" style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary);">
+                    <input type="text" id="gerantProductBrand" placeholder="Marque" style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary);">
+                    <input type="number" id="gerantProductPrix" placeholder="Prix (FCFA)" style="width:100%; padding:10px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary);">
+                    <button onclick="addGerantProduct()" class="btn-primary" style="width:100%;">Ajouter produit</button>
+                    <div id="gerantProducts" style="margin-top:12px; font-size:13px; max-height:150px; overflow-y:auto; color:var(--text-secondary);">Chargement...</div>
+                </div>
+                <div id="gerantCommandesSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">🛒 Gestion des commandes</h4>
+                    <div id="gerantCommandesList" style="font-size:14px; color:var(--text-secondary); max-height:200px; overflow-y:auto;">Chargement...</div>
+                </div>
+                <div id="gerantStatsSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">📈 Statistiques</h4>
+                    <div id="gerantStatsContent" style="font-size:14px; color:var(--text-secondary);">Chargement...</div>
+                </div>
+                <div id="gerantMessagesSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">✉️ Messages</h4>
+                    <div id="gerantMessagesContent" style="font-size:14px; color:var(--text-secondary);">Aucun message.</div>
+                </div>
+                <div id="gerantParametresSection" style="display:none; background:var(--card-bg); border:1px solid var(--border-soft); border-radius:12px; padding:20px; margin-bottom:16px;">
+                    <h4 style="font-family:var(--font-serif); margin-bottom:12px; font-size:18px;">⚙️ Paramètres</h4>
+                    <button onclick="showChangementMDP()" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:6px; background:var(--card-bg); color:var(--text-primary); cursor:pointer;">Changer le mot de passe</button>
+                    <button onclick="backToHome()" class="btn-secondary" style="width:100%; margin-bottom:10px;">Retour à l'accueil</button>
+                    <button onclick="deconnexion()" class="btn-secondary" style="width:100%;">Déconnexion</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2>OOH MARCHÉ</h2>
+                    <p>L'art de vivre réinventé à travers une sélection exigeante de produits authentiques et durables. Créateur de moments uniques depuis 2026.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="ti ti-brand-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="ti ti-brand-pinterest"></i></a>
+                        <a href="#" class="social-link"><i class="ti ti-brand-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="footer-nav">
+                    <div class="footer-column">
+                        <h5>Navigation</h5>
+                        <ul>
+                            <li><a href="#">Boutiques</a></li>
+                            <li><a href="#">Nouveautés</a></li>
+                            <li><a href="#">Ventes Privées</a></li>
+                            <li><a href="#">Éditions Limitées</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h5>Informations</h5>
+                        <ul>
+                            <li><a href="#">Expédition</a></li>
+                            <li><a href="#">Retours</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Mentions Légales</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h5>Engagement</h5>
+                        <ul>
+                            <li><a href="#">Nos Artisans</a></li>
+                            <li><a href="#">Savoir-faire</a></li>
+                            <li><a href="#">Recyclage</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 OOH MARCHÉ. Crafted for elegance.</p>
+                <div class="payment-methods">
+                    <i class="ti ti-brand-visa"></i>
+                    <i class="ti ti-brand-mastercard"></i>
+                    <i class="ti ti-brand-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Panier principal -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="ti ti-shopping-cart"></i> Mon Panier <span class="cart-badge" id="cartDrawerCount">0 ARTICLES</span></h3>
+            <button class="close-cart-btn" id="closeCartBtn"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="cart-body">
+            <div class="cart-items" id="cartItemsList"></div>
+            <div class="main-payment-section" id="mainPaymentSection">
+                <p class="payment-label">Moyen de paiement</p>
+                <div class="payment-methods-grid">
+                    <button class="main-payment-method-btn mpay-btn" data-method="mtn"><span class="pm-icon">📱</span><span>MTN MoMo</span></button>
+                    <button class="main-payment-method-btn mpay-btn" data-method="orange"><span class="pm-icon">🟠</span><span>Orange Money</span></button>
+                    <button class="main-payment-method-btn mpay-btn" data-method="visa"><span class="pm-icon">💳</span><span>Bancaire</span></button>
+                </div>
+                <div id="mainPaymentForm" style="display:none;">
+                    <div id="mainMobileFields">
+                        <input type="tel" id="mainPaymentPhone" placeholder="Numéro de téléphone" class="payment-input">
+                        <input type="password" id="mainPaymentPin" placeholder="Code PIN" class="payment-input">
+                    </div>
+                    <div id="mainCardFields" style="display:none;">
+                        <input type="text" id="mainPaymentCardNumber" placeholder="Numéro de compte" class="payment-input">
+                        <input type="password" id="mainPaymentCardPassword" placeholder="Mot de passe bancaire" class="payment-input">
+                    </div>
+                    <button class="btn-validate-payment" id="validateMainPaymentBtn"><i class="ti ti-lock"></i> Valider la commande</button>
+                </div>
+                <button class="btn-cart-back" id="btnCartBack">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Confirmation -->
+    <div class="profile-modal-overlay" id="confirmModal">
+        <div class="profile-modal-box" style="max-width: 400px;">
+            <button class="profile-modal-close" id="closeConfirmBtn"><i class="ti ti-x"></i></button>
+            <div id="confirmContent" style="text-align: center; padding: 20px 0;">
+                <i id="confirmIcon" style="font-size: 56px; margin-bottom: 20px;"></i>
+                <h3 id="confirmTitle" style="font-family: var(--font-serif); font-size: 24px; margin-bottom: 10px;"></h3>
+                <p id="confirmMessage" style="font-size: 14px; color: var(--text-secondary); margin-bottom: 24px;"></p>
+                <button class="btn-primary" id="confirmOkBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Connexion/Inscription -->
+    <div class="profile-modal-overlay" id="profileModal">
+        <div class="profile-modal-box" style="max-width: 420px; max-height: 90vh; overflow-y: auto;">
+            <button class="profile-modal-close" id="closeProfileBtn"><i class="ti ti-x"></i></button>
+            <div id="authForm" style="display:block;">
+                <h2 id="clientModalTitle" style="font-family: var(--font-serif); margin-bottom: 6px;">Bonjour !</h2>
+                <p class="sub" id="clientModalSub">Connectez-vous ou créez un compte client.</p>
+                <div style="display: flex; gap: 8px; margin: 20px 0;">
+                    <button class="auth-tab active" id="tabLogin" style="flex:1; padding:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--accent-slate); color:white; cursor:pointer; font-size:13px;">🔑 Connexion</button>
+                    <button class="auth-tab" id="tabClient" style="flex:1; padding:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">👤 Client</button>
+                    <button class="auth-tab" id="tabGerant" style="flex:1; padding:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer; font-size:13px;">🏪 Gérant</button>
+                </div>
+                <form id="formLogin">
+                    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">Accédez à votre compte.</p>
+                    <input type="email" id="loginEmail" placeholder="Adresse e-mail" required style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <input type="password" id="loginPassword" placeholder="Mot de passe" required style="width:100%; padding:12px; margin-bottom:8px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <a href="#" id="forgotPasswordLink" style="display:block; text-align:center; font-size:12px; color:var(--accent-slate); margin-bottom:12px;">Mot de passe oublié ?</a>
+                    <button type="submit" class="btn-primary" style="width:100%;">Se connecter</button>
+                </form>
+                <form id="formResetPassword" style="display:none;">
+                    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">Réinitialisez votre mot de passe.</p>
+                    <input type="email" id="resetEmail" placeholder="Votre email" required style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <button type="submit" class="btn-primary" style="width:100%; margin-bottom:10px;">Envoyer le lien</button>
+                    <button type="button" id="backToLoginBtn" style="width:100%; padding:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); cursor:pointer;">Retour connexion</button>
+                </form>
+                <form id="formClient" style="display:none;">
+                    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">Créez un compte client.</p>
+                    <input type="text" id="clientNom" placeholder="Nom complet" required style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <input type="email" id="clientEmail" placeholder="Adresse e-mail" required style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <input type="password" id="clientPassword" placeholder="Mot de passe" required style="width:100%; padding:12px; margin-bottom:16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <button type="submit" class="btn-primary" style="width:100%;">S'inscrire</button>
+                </form>
+                <form id="formGerant" style="display:none;">
+                    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">Demandez à devenir gérant.</p>
+                    <input type="text" id="gerantNom" placeholder="Votre nom complet" required style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <input type="email" id="gerantEmail" placeholder="Adresse e-mail" required style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <input type="password" id="gerantPassword" placeholder="Mot de passe" required style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <p style="font-size:11px; color:var(--text-secondary); margin-bottom:8px;">L'administrateur vous attribuera une boutique spécifique après validation de votre demande.</p>
+                    <select id="gerantCategorie" required style="width:100%; padding:12px; margin-bottom:10px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                        <option value="">-- Choisir une catégorie --</option>
+                        <option value="patisseries">Pâtisseries</option>
+                        <option value="parfumssenteurs">Parfums & Senteurs</option>
+                        <option value="bijoux">Bijoux</option>
+                        <option value="electromenagers">Électroménagers</option>
+                        <option value="lecturesLivres">Lectures & Livres</option>
+                        <option value="vetementsMode">Vêtements & Mode</option>
+                        <option value="beauteCosmetiques">Beauté & Cosmétiques</option>
+                        <option value="maisonDecoration">Maison & Décoration</option>
+                        <option value="sportsLoisirs">Sports & Loisirs</option>
+                        <option value="electronique">Électronique</option>
+                        <option value="jouetsEnfants">Jouets & Enfants</option>
+                        <option value="services">Services</option>
+                        <option value="jardinExterieur">Jardin & Extérieur</option>
+                        <option value="coiffure">Coiffure & Cheveux</option>
+                    </select>
+                    <input type="tel" id="gerantTelephone" placeholder="Numéro de téléphone" required style="width:100%; padding:12px; margin-bottom:16px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary);">
+                    <button type="submit" class="btn-primary" style="width:100%;">Envoyer ma demande</button>
+                </form>
+                <div id="accountSpaceContent" style="display:none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Code de Vérification -->
+    <div class="profile-modal-overlay" id="verifyCodeModal">
+        <div class="profile-modal-box" style="max-width: 400px; text-align:center;">
+            <button class="profile-modal-close" id="closeVerifyBtn"><i class="ti ti-x"></i></button>
+            <div style="padding: 10px 0;">
+                <i class="ti ti-mail-opened" style="font-size: 48px; color: var(--accent-slate); display:block; margin-bottom:14px;"></i>
+                <h3 style="font-family: var(--font-serif); font-size: 22px; margin-bottom: 8px;">Vérifiez votre email</h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Un code à 6 chiffres a été envoyé à votre adresse email. Saisissez-le ci-dessous pour confirmer cette connexion.</p>
+                <form id="formVerifyCode">
+                    <input type="text" id="verifyCodeInput" maxlength="6" placeholder="000000" required
+                        style="width:100%; padding:14px; margin-bottom:14px; border:1px solid var(--border-soft); border-radius:8px; background:var(--card-bg); color:var(--text-primary); text-align:center; font-size:24px; letter-spacing:8px; font-weight:700;">
+                    <button type="submit" class="btn-primary" style="width:100%; margin-bottom:10px;">Vérifier</button>
+                </form>
+                <button type="button" id="resendCodeBtn" style="background:none; border:none; color:var(--accent-slate); font-size:12px; cursor:pointer; text-decoration:underline;">Renvoyer le code</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
